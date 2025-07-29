@@ -1,3 +1,29 @@
+## Basics
+
+SDK entry point is the **ISwitchGo** Interface
+
+```java
+public class MainActivity extends AppCompatActivity implements McuUpdateCallback {
+    ...
+    private UsbHidHelper mUsbHidHelper;
+    private ISwitchGo mSwitchGo;
+    ...
+
+    public void initSwitchGo() {
+        mUsbHidHelper= new UsbHidHelper(this);  // param is of Context type
+        mSwitchGo = SwitchGoImpl(mUsbHidHelper, this);  // param is of McuUpdateCallback type
+    }
+
+    // implement onUpdateStart, onProgress, onFail, onSuccess of McuUpdateCallback
+
+    public void someOperation() {
+        // open all doors
+        switchGo.controllerAllDoors(1,1,1,1);
+    }
+}
+
+```
+
 ## Methods
 
 ### getMcuVersion()
