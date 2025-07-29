@@ -26,7 +26,7 @@ public class MainActivity extends AppCompatActivity implements McuUpdateCallback
 
 ## USB Permission
  
-The application must obtain the permission to access the USB device of the Temi Go Pro.
+The application must obtain the necessary Android permissions to access the USB device of the Temi Go Pro.
  
 ``` java
 class MainActivity : ComponentActivity() {
