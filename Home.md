@@ -121,17 +121,29 @@ String getAllSwitchStates()
  G2SC | G2SO | G3SC | G3SO | G4SC | G4SO | SPACE1 | SPACE3 | SPACE3 |
  SOC | AUXILIARY | G1R | G2R | G3R | G4R |
  ```
+A hexadecimal string with the above format.
+e.g. ```30 00 00 12 84 01 03 03 03 01 01 ...```
 
-G1 == 0x00 means door 1 motor is stopped. G1 == 0x01 means door 1 motor is powered and running. G1 == 0x03 means door 1 motor is powered but not running. G1 == 0x04 means door1 motor is not powered but detected movement. G1 == 0xFF means unknown state.
+G1 == 0x00 means door 1 motor is stopped. 
+G1 == 0x01 means door 1 motor is powered and running. 
+G1 == 0x03 means door 1 motor is powered but not running. 
+G1 == 0x04 means door1 motor is not powered but detected movement. 
+G1 == 0xFF means unknown state.
 G2, G3, and G4 follow the same logic.
-G1SO == 0x00 means the door 1 open limit switch is not triggered. G1SO == 0x01 means the door 1 open limit switch is triggered, and the door is fully open.
-G1SC == 0x00 means the door 1 close limit switch is not triggered. G1SC == 0x01 means the door 1 close limit switch is triggered, and the door is fully closed.
+G1SO == 0x00 means the door 1 open limit switch is not triggered. 
+G1SO == 0x01 means the door 1 open limit switch is triggered, and the door is fully open.
+G1SC == 0x00 means the door 1 close limit switch is not triggered. 
+G1SC == 0x01 means the door 1 close limit switch is triggered, and the door is fully closed.
 G1SC and G1SO being 0xFF indicate an unknown limit switch state.
 GXSC and GXSO follow the same logic.
-SPACE1 == 1 means the partition is installed. SPACE1 == 2 means the partition is not installed. SPACE1 == 0xFF indicates an unknown partition state.
+SPACE1 == 1 means the partition is installed. 
+SPACE1 == 2 means the partition is not installed. 
+SPACE1 == 0xFF indicates an unknown partition state.
 SPACE2 and SPACE3 follow the same logic.
-SOC represents the battery indicator. SOC == 0xFF indicates the module is disconnected.
-AUXILIARY indicates the slave MCU connection state. AUXILIARY == 0xFF means the slaveMCU is disconnected.
+SOC represents the battery indicator. 
+SOC == 0xFF indicates the module is disconnected.
+AUXILIARY indicates the slave MCU connection state. 
+AUXILIARY == 0xFF means the slaveMCU is disconnected.
 G1R == 0x80 means door 1 stops due to obstacle.
 G2R, G3R and G4R follow the same logic.
 
