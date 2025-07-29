@@ -24,6 +24,41 @@ public class MainActivity extends AppCompatActivity implements McuUpdateCallback
 
 ```
 
+## USB Permission
+ 
+The application must obtain the permission to access the USB device of the Temi Go Pro.
+ 
+``` java
+class MainActivity : ComponentActivity() {
+    lateinit var usbHidHelper: UsbHidHelper
+    private lateinit var usbManager: UsbManager
+    private val ACTION_USB_PERMISSION = "your.package.name.USB_PERMISSION"
+    private lateinit var pendingIntent: PendingIntent
+ 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        usbManager = getSystemService(Context.USB_SERVICE) as UsbManager
+        usbHidHelper = UsbHidHelper(this)
+        pendingIntent = PendingIntent.getBroadcast(this, 0, Intent(ACTION_USB_PERMISSION),PendingIntent.FLAG_IMMUTABLE)
+        for (device in usbManager.deviceList.values) {
+            val vendorId = device.vendorId
+            val productId = device.productId
+            // The Temi Go Pro USB device has the vendor ID 1155 and product ID 22352.
+            if (vendorId == 1155 && productId == 22352) {
+                if (usbManager.hasPermission(device)) {
+                    usbHidHelper.openDevice(1155, 22352)
+                } else {
+                    usbManager.requestPermission(device, pendingIntent)
+                }
+            }
+        }
+    }
+    ...
+}
+```
+ 
+In the above code snippet, a usbManager is initialized to check the connected USB devices and the permission status. If the permission is granted, ```usbHidHelper.openDevice(1155, 22352)``` will be executed and the application can access the Temi Go Pro component. Otherwise it will request one.
+
 ## Methods
 
 ### getMcuVersion()
