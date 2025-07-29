@@ -20,7 +20,8 @@ String getMcuVersion(int MCU_N)
 ``` 0x30 | 0x00 | 0x00 | 0x06 | 0x81 | MCU_N | V4 | V3 | V2 | V1 | ... ```
     
 A Hexadecimal String with the above format, e.g. ``` 30 00 00 06 81 02 25 06 05 02 00 00 00 00 ... ```
-    MCU_N is 1 for the main MCU and 2 for the slave MCU. 
+    
+MCU_N is 1 for the main MCU and 2 for the slave MCU. 
     Version Number = V4<<24 + V3<<16 + V2<<8 + V1
 
 ### updateMcuVersion()
